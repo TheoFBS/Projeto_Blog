@@ -1,6 +1,6 @@
-link para o repositório:
+Link para o repositório:
+https://github.com/TheoFBS/Projeto_Blog
 
-Este é o arquivo READ-ME
 -- -----------------------------------------------------
 SOBRE O DESENVOLVIMENTO
 -- -----------------------------------------------------
