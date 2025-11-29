@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Nova Postagem{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <form method="POST">
+    <label for="titulo">Titulo</label>
+    <input name="titulo" id="titulo" value="{{ request.form['titulo'] }}" required>
+    <label for="corpo">Conteúdo</label>
+    <textarea name="corpo" id="corpo">{{ request.form['corpo'] }}</textarea>
+    <input type="submit" value="Save">
+  </form>
+{% endblock %}

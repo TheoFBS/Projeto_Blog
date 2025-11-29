@@ -1,0 +1,39 @@
+    <!doctype html>
+    <title>{% block title %}{% endblock %} - Blog</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <nav>
+    <h1>Blog</h1>
+    <ul>
+        <li>
+            <form action="{{ url_for('blog.search') }}" method="POST">
+                        <input type="text"
+                            id="busca"
+                            name="busca"
+                            placeholder="🔍 Buscar posts..."
+                            autofocus>
+                        <select id="modo" name="modo">
+                            <option value="titulo">Buscar por Titulos</option>
+                            <option value="corpo">Buscar dentro do Post</option>
+                        </select>
+            </form>
+        <li>
+    </ul>
+    <ul>
+        {% if g.user %}
+        <li><a href="{{ url_for('user.perfil', id=g.user['id']) }}">{{ g.user['nome'] }}</a>
+        <li><a href="{{ url_for('auth.logout') }}">Logout</a>
+        {% else %}
+        <li><a href="{{ url_for('auth.register') }}">Registro</a>
+        <li><a href="{{ url_for('auth.login') }}">Login</a>
+        {% endif %}
+    </ul>
+    </nav>
+    <section class="content">
+    <header>
+        {% block header %}{% endblock %}
+    </header>
+    {% for message in get_flashed_messages() %}
+        <div class="flash">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+    </section>

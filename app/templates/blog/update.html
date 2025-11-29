@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Edit "{{ post['titulo'] }}"{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <form method="POST">
+    <label for="titulo">Título</label>
+    <input name="titulo" id="titulo"
+      value="{{ request.form['titulo'] or post['titulo'] }}" required>
+    <label for="corpo">Conteúdo</label>
+    <textarea name="corpo" id="corpo">{{ request.form['corpo'] or post['corpo'] }}</textarea>
+    <input type="submit" value="Save">
+  </form>
+  <hr>
+  <form action="{{ url_for('.delete', id=post['id']) }}" method="POST">
+    <input class="danger" type="submit" value="Delete" onclick="return confirm('Are you sure?');">
+  </form>
+{% endblock %}
